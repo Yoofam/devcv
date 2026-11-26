@@ -4,14 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DevCV | Build a Resume That Reads Like Clean Code</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="builder.css">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="shortcut icon" href="favicon.svg">
 </head>
 
 <body>
 
-    
+    <div class="progress-bar" id="scrollProgress" aria-hidden="true"></div>
+
     <nav class="navbar">
         <div class="wrap">
             <a href="index.html#top" class="logo">
@@ -28,7 +33,7 @@
                 Dev<span>CV</span>
             </a>
 
-            <ul class="nav-links">
+            <ul class="nav-links" id="navLinks">
                 <li><a href="features.html">Features</a></li>
                 <li><a href="how-it-works.html">How it works</a></li>
                 <li><a href="index.html#faq">FAQ</a></li>
@@ -36,45 +41,112 @@
             </ul>
 
             <a href="index.html#builder" class="nav-cta">Start building →</a>
+
+            <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
         </div>
     </nav>
 
-    
     <header class="hero" id="top">
         <div class="wrap">
-            <div class="eyebrow"> CV builder with live preview</div>
+            <div class="hero-copy">
+                <div class="eyebrow">CV builder with live preview</div>
 
-            <h1>Build a resume that reads as clean as your <span class="accent">codebase</span>.</h1>
+                <h1>Build a resume that reads as clean as your <span class="accent">codebase</span>.</h1>
 
-            <p class="hero-sub">
-                DevCV turns your work history into a structured, recruiter-ready resume in minutes.
-                No templates to fight with, no design decisions to make — just fill in the fields
-                and watch the document compile in real time.
-            </p>
+                <p class="hero-sub">
+                    DevCV turns your work history into a structured, recruiter-ready resume in minutes.
+                    No templates to fight with, no design decisions to make — just fill in the fields
+                    and watch the document compile in real time.
+                </p>
 
-            <div class="hero-actions">
-                <a href="#builder" class="btn btn-primary">Build my CV</a>
-                <a href="how-it-works.html" class="btn btn-ghost">See how it works</a>
+                <div class="hero-actions">
+                    <a href="#builder" class="btn btn-primary">Build my CV</a>
+                    <a href="how-it-works.html" class="btn btn-ghost">See how it works</a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat">
+                        <strong>100%</strong>
+                        <span>Free to use</span>
+                    </div>
+                    <div class="stat">
+                        <strong>&lt;5 min</strong>
+                        <span>Avg. build time</span>
+                    </div>
+                    <div class="stat">
+                        <strong>0</strong>
+                        <span>Sign-ups required</span>
+                    </div>
+                </div>
             </div>
 
-            <div class="hero-stats">
-                <div class="stat">
-                    <strong>100%</strong>
-                    <span>Free to use</span>
+            <div class="hero-visual" aria-hidden="true">
+                <div class="hv-card hv-editor">
+                    <div class="panel-bar">
+                        <span class="panel-dots"><i></i><i></i><i></i></span>
+                        <span class="panel-path">~/profile.ts</span>
+                        <span class="hv-live"><i></i>live</span>
+                    </div>
+
+                    <pre class="hv-code"><code><span class="c-key">const</span> <span class="c-var">developer</span> = {
+  <span class="c-prop">name</span>: <span class="c-str">"Ada Okafor"</span>,
+  <span class="c-prop">role</span>: <span class="c-str">"Front-End Developer"</span>,
+  <span class="c-prop">stack</span>: [<span class="c-str">"TypeScript"</span>, <span class="c-str">"React"</span>],
+  <span class="c-prop">status</span>: <span class="c-bool">"ready to ship"</span><span class="hv-caret"></span>
+};</code></pre>
+
+                    <div class="hv-status">
+                        <span>compiling</span>
+                        <span class="hv-bars"><i></i><i></i><i></i><i></i><i></i></span>
+                        <span class="hv-status-pct">100%</span>
+                    </div>
+
+                    <div class="hv-badge hv-badge-a">⚡ Live preview</div>
+                    <div class="hv-badge hv-badge-b">PDF ready</div>
                 </div>
-                <div class="stat">
-                    <strong>&lt;5 min</strong>
-                    <span>Avg. build time</span>
-                </div>
-                <div class="stat">
-                    <strong>0</strong>
-                    <span>Sign-ups required</span>
+
+                <div class="hv-card hv-resume">
+                    <div class="hv-resume-head">
+                        <span class="hv-avatar"></span>
+                        <div>
+                            <strong>Ada Okafor</strong>
+                            <span class="hv-role" id="heroRole">Front-End Developer</span>
+                        </div>
+                    </div>
+                    <div class="hv-lines">
+                        <i style="width: 94%"></i>
+                        <i style="width: 76%"></i>
+                        <i style="width: 86%"></i>
+                    </div>
+                    <div class="hv-tags">
+                        <span>TypeScript</span>
+                        <span>React</span>
+                        <span>CSS</span>
+                    </div>
                 </div>
             </div>
         </div>
     </header>
 
-    
+    <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+            <span>ATS-friendly structure</span>
+            <span>No sign-up</span>
+            <span>Live preview</span>
+            <span>Print-ready PDF</span>
+            <span>Runs in your browser</span>
+            <span>Zero formatting fights</span>
+            <span>ATS-friendly structure</span>
+            <span>No sign-up</span>
+            <span>Live preview</span>
+            <span>Print-ready PDF</span>
+            <span>Runs in your browser</span>
+            <span>Zero formatting fights</span>
+        </div>
+    </div>
+
     <section class="section" id="features-teaser">
         <div class="wrap">
             <div class="section-head">
@@ -83,7 +155,7 @@
                 <p>Every field maps directly to what recruiters actually scan for. No fluff, no guesswork about layout.</p>
             </div>
 
-            <div class="features">
+            <div class="features features--bento">
                 <div class="feature-card">
                     <div class="feature-icon"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
                     <h3>Live preview</h3>
@@ -109,7 +181,6 @@
         </div>
     </section>
 
-    
     <section class="section" id="how-it-works-teaser">
         <div class="wrap">
             <div class="section-head">
@@ -119,22 +190,22 @@
             </div>
 
             <div class="steps">
-                <div class="step-card">
+                <div class="step-card" data-step="01">
                     <div class="step-num">01</div>
                     <h3>Fill in your details</h3>
                     <p>Enter your contact info, summary, experience, education, and skills into the form panel.</p>
                 </div>
 
-                <div class="step-card">
+                <div class="step-card" data-step="02">
                     <div class="step-num">02</div>
                     <h3>Preview instantly</h3>
-                    <p>Hit "Preview CV" and watch the right-hand panel render a formatted resume in real time.</p>
+                    <p>Keep typing and the resume panel redraws itself — bullet points, tags and sections appear as you go.</p>
                 </div>
 
-                <div class="step-card">
+                <div class="step-card" data-step="03">
                     <div class="step-num">03</div>
                     <h3>Print or save as PDF</h3>
-                    <p>Click "Print / Save CV" to open your browser's print dialog and export a clean, ready-to-send PDF.</p>
+                    <p>Click "Print / Save PDF" to open your browser's print dialog and export a clean, ready-to-send A4 document.</p>
                 </div>
             </div>
 
@@ -144,135 +215,233 @@
         </div>
     </section>
 
-    
     <section class="section" id="builder">
         <div class="wrap">
             <div class="section-head">
                 <div class="section-tag">The builder</div>
                 <h2>Your resume, compiled live</h2>
-                <p>Everything you type on the left renders instantly on the right.</p>
+                <p>Type on the left, watch the document redraw on the right. No generate button, no reload.</p>
             </div>
 
             <div class="builder-container">
 
-                
                 <div class="form-section">
-
-                    <h2>Resume Details</h2>
-
-                    <div class="form-group">
-                        <label>Full Name</label>
-                        <input type="text" id="fullName" placeholder="e.g. Victor Adeleke">
+                    <div class="panel-bar">
+                        <span class="panel-dots"><i></i><i></i><i></i></span>
+                        <span class="panel-path">~/resume/form.js</span>
+                        <span class="panel-meter"><span class="panel-meter-fill" id="progressFill"></span></span>
+                        <span class="panel-meter-label" id="progressValue">0%</span>
                     </div>
 
-                    <div class="form-group">
-                        <label>Professional Title</label>
-                        <input type="text" id="jobTitle" placeholder="e.g. Front-End Developer">
+                    <div class="form-body">
+                        <form class="cv-form" autocomplete="off">
+
+                            <div class="form-block">
+                                <div class="form-block-head"><span>01</span><h3>Identity</h3></div>
+                                <div class="field-grid">
+                                    <div class="form-group">
+                                        <label for="fullName">Full name</label>
+                                        <input type="text" id="fullName" placeholder="e.g. Ada Okafor" autocomplete="name">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="jobTitle">Professional title</label>
+                                        <input type="text" id="jobTitle" placeholder="e.g. Front-End Developer">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-block">
+                                <div class="form-block-head"><span>02</span><h3>Contact</h3></div>
+                                <div class="field-grid">
+                                    <div class="form-group">
+                                        <label for="email">Email</label>
+                                        <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="phone">Phone</label>
+                                        <input type="text" id="phone" placeholder="+234 800 000 0000" autocomplete="tel">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="location">Location</label>
+                                        <input type="text" id="location" placeholder="Lagos, Nigeria">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="linkedin">LinkedIn / Portfolio</label>
+                                        <input type="text" id="linkedin" placeholder="linkedin.com/in/yourname">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-block">
+                                <div class="form-block-head"><span>03</span><h3>Summary</h3></div>
+                                <div class="form-group full">
+                                    <label for="summary">Professional summary</label>
+                                    <textarea id="summary" placeholder="Two or three sentences: what you build, the stack you're strongest in, and the role you want next."></textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-block">
+                                <div class="form-block-head"><span>04</span><h3>Experience</h3></div>
+                                <div class="form-group full">
+                                    <label for="experience">Work experience</label>
+                                    <textarea id="experience" class="tall" placeholder="Paystack — Senior Front-End Engineer (2022 — Present)&#10;- Led the dashboard rebuild in React + TypeScript&#10;- Cut first-load time from 4.1s to 1.2s&#10;&#10;Kudi Labs — Front-End Developer (2019 — 2022)&#10;- Built a payments flow used by 120k customers"></textarea>
+                                    <p class="field-hint">One line for the role, then start lines with <code>-</code> to turn them into bullets. Leave a blank line between roles.</p>
+                                </div>
+                            </div>
+
+                            <div class="form-block">
+                                <div class="form-block-head"><span>05</span><h3>Education</h3></div>
+                                <div class="form-group full">
+                                    <label for="education">Education</label>
+                                    <textarea id="education" placeholder="B.Sc. Computer Science — University of Lagos (2019)&#10;- First Class Honours"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-block">
+                                <div class="form-block-head"><span>06</span><h3>Skills</h3></div>
+                                <div class="form-group full">
+                                    <label for="skills">Skills</label>
+                                    <input type="text" id="skills" placeholder="TypeScript, React, Next.js, CSS, Accessibility, Figma">
+                                    <p class="field-hint">Separate with commas — each one becomes a tag in the sidebar.</p>
+                                </div>
+                            </div>
+
+                        </form>
+
+                        <div class="contact-note">
+                            Need help building your CV?<br>
+                            Reach the developer at <a href="mailto:victordeleke55@yahoo.com">victordeleke55@yahoo.com</a>
+                        </div>
                     </div>
-
-                    <div class="form-group">
-                        <label>Email</label>
-                        <input type="email" id="email" placeholder="you@example.com">
-                    </div>
-
-                    <div class="form-group">
-                        <label>Phone</label>
-                        <input type="text" id="phone" placeholder="+234...">
-                    </div>
-
-                    <div class="form-group">
-                        <label>Location</label>
-                        <input type="text" id="location" placeholder="Lagos, Nigeria">
-                    </div>
-
-                    <div class="form-group">
-                        <label>LinkedIn / Portfolio</label>
-                        <input type="text" id="linkedin" placeholder="linkedin.com/in/yourname">
-                    </div>
-
-                    <div class="form-group">
-                        <label>Professional Summary</label>
-                        <textarea id="summary" placeholder="Summarize your strengths, experience, and career focus."></textarea>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Education</label>
-                        <textarea id="education" placeholder="University, degree, graduation year..."></textarea>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Work Experience</label>
-                        <textarea id="experience" placeholder="Company, position, responsibilities..."></textarea>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Skills</label>
-                        <input type="text" id="skills" placeholder="HTML, CSS, JavaScript, React, Figma">
-                    </div>
-
-                    <button onclick="generateCV()">Preview CV</button>
-                    <button onclick="downloadCV()">Print / Save CV</button>
-
-                    <div class="contact-note">
-                        Need help building your CV?<br>
-                        Reach the developer at <a href="mailto:victordeleke55@yahoo.com">victordeleke55@yahoo.com</a>
-                    </div>
-
                 </div>
 
-               
                 <div class="preview-section">
-
-                    <h2>Resume Preview</h2>
-
-                    <div id="cvPreview">
-
-                        <div class="cv-header">
-                            <h1 id="previewName">Your Name</h1>
-                            <h3 id="previewTitle">Professional Title</h3>
-
-                            <div class="contact">
-                                <span id="previewEmail">email@example.com</span>
-                                |
-                                <span id="previewPhone">+234 000 000 0000</span>
-                                |
-                                <span id="previewLocation">Lagos, Nigeria</span>
-                            </div>
-
-                            <div class="contact" id="previewLinkedIn">linkedin.com/in/yourname</div>
-                        </div>
-
-                        <div class="cv-section">
-                            <h2>Professional Summary</h2>
-                            <p id="previewSummary">A strong summary will appear here once you enter your profile.</p>
-                        </div>
-
-                        <div class="cv-section">
-                            <h2>Experience</h2>
-                            <p id="previewExperience">Add your most relevant roles, achievements, and responsibilities.</p>
-                        </div>
-
-                        <div class="cv-section">
-                            <h2>Education</h2>
-                            <p id="previewEducation">Include your degree, institution, and graduation year.</p>
-                        </div>
-
-                        <div class="cv-section">
-                            <h2>Skills</h2>
-                            <div class="skills" id="previewSkills">
-                                <span class="skill">Your skills</span>
-                            </div>
-                        </div>
-
+                    <div class="panel-bar">
+                        <span class="panel-dots"><i></i><i></i><i></i></span>
+                        <span class="panel-path">cv --preview --live</span>
+                        <span class="live-pill" id="livePill" data-state="sample">
+                            <span class="live-dot"></span>
+                            <span class="live-label">Sample</span>
+                        </span>
                     </div>
 
+                    <div class="cv-toolbar">
+                        <div class="accent-picker" role="group" aria-label="Resume accent colour">
+                            <button class="accent-dot" type="button" data-accent="emerald" aria-pressed="true" aria-label="Emerald accent"></button>
+                            <button class="accent-dot" type="button" data-accent="blue" aria-pressed="false" aria-label="Blue accent"></button>
+                            <button class="accent-dot" type="button" data-accent="violet" aria-pressed="false" aria-label="Violet accent"></button>
+                            <button class="accent-dot" type="button" data-accent="amber" aria-pressed="false" aria-label="Amber accent"></button>
+                            <button class="accent-dot" type="button" data-accent="graphite" aria-pressed="false" aria-label="Graphite accent"></button>
+                        </div>
+
+                        <div class="cv-actions">
+                            <button class="btn btn-ghost btn-print" type="button" id="printLayout" aria-pressed="false" title="See the single-column layout the PDF uses">Print layout</button>
+                            <button class="btn btn-primary btn-print" type="button" id="printCv">Print / Save PDF</button>
+                        </div>
+                    </div>
+
+                    <div class="cv-frame">
+                        <p class="print-view-note">A4 · one column · exactly what prints</p>
+
+                        <div class="cv-sheet" id="printSheet">
+                        <article class="cv-doc" id="cvPreview" data-accent="emerald">
+
+                            <header class="cv-head">
+                                <div class="cv-id">
+                                    <p class="cv-kicker">Curriculum Vitae</p>
+                                    <h1 class="cv-name" id="previewName">Ada Okafor</h1>
+                                    <p class="cv-role" id="previewTitle">Front-End Developer</p>
+                                </div>
+
+                                <ul class="cv-contact">
+                                    <li class="cv-contact-item">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 7 9 6 9-6"/></svg>
+                                        <span id="previewEmail">ada.okafor@devmail.com</span>
+                                    </li>
+                                    <li class="cv-contact-item">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.9 2.2z"/></svg>
+                                        <span id="previewPhone">+234 801 234 5678</span>
+                                    </li>
+                                    <li class="cv-contact-item">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                        <span id="previewLocation">Lagos, Nigeria</span>
+                                    </li>
+                                    <li class="cv-contact-item">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+                                        <span id="previewLinkedIn">linkedin.com/in/adaokafor</span>
+                                    </li>
+                                </ul>
+                            </header>
+
+                            <div class="cv-grid">
+                                <div class="cv-main">
+                                    <section class="cv-block" data-block="summary">
+                                        <h2 class="cv-block-title"><span>Profile</span></h2>
+                                        <p class="cv-text" id="previewSummary">Front-end developer with six years of experience building design systems and data-heavy dashboards. Comfortable owning a product from Figma hand-off to production deploy, with a focus on accessibility, performance budgets and clean component APIs.</p>
+                                    </section>
+
+                                    <section class="cv-block" data-block="experience">
+                                        <h2 class="cv-block-title"><span>Experience</span></h2>
+                                        <div class="cv-entries" id="previewExperience">
+                                            <div class="cv-entry">
+                                                <p class="cv-entry-line">Paystack — Senior Front-End Engineer (2022 — Present)</p>
+                                                <ul class="cv-bullets">
+                                                    <li>Led the dashboard rebuild in React and TypeScript, cutting first-load time from 4.1s to 1.2s.</li>
+                                                    <li>Built a 40-component design system now used by four product teams.</li>
+                                                    <li>Mentored three mid-level engineers through structured code review.</li>
+                                                </ul>
+                                            </div>
+                                            <div class="cv-entry">
+                                                <p class="cv-entry-line">Kudi Labs — Front-End Developer (2019 — 2022)</p>
+                                                <ul class="cv-bullets">
+                                                    <li>Shipped a responsive payments flow used by 120k customers every month.</li>
+                                                    <li>Introduced Playwright smoke tests that caught 30+ regressions before release.</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </section>
+                                </div>
+
+                                <aside class="cv-side">
+                                    <section class="cv-block" data-block="skills">
+                                        <h2 class="cv-block-title"><span>Skills</span></h2>
+                                        <div class="skills" id="previewSkills">
+                                            <span class="skill">TypeScript</span>
+                                            <span class="skill">React</span>
+                                            <span class="skill">Next.js</span>
+                                            <span class="skill">CSS Architecture</span>
+                                            <span class="skill">Accessibility</span>
+                                            <span class="skill">Playwright</span>
+                                            <span class="skill">Figma</span>
+                                            <span class="skill">Node.js</span>
+                                        </div>
+                                    </section>
+
+                                    <section class="cv-block" data-block="education">
+                                        <h2 class="cv-block-title"><span>Education</span></h2>
+                                        <div class="cv-entries" id="previewEducation">
+                                            <div class="cv-entry">
+                                                <p class="cv-entry-line">B.Sc. Computer Science — University of Lagos (2019)</p>
+                                                <ul class="cv-bullets">
+                                                    <li>First Class Honours, Departmental Prize for Software Engineering.</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </section>
+                                </aside>
+                            </div>
+
+                        </article>
+
+                            <div class="page-marks" id="printPageMarks" aria-hidden="true"></div>
+                        </div>
+                    </div>
                 </div>
 
             </div>
         </div>
     </section>
 
-    
     <section class="section" id="faq">
         <div class="wrap">
             <div class="section-head">
@@ -294,23 +463,22 @@
 
                 <details class="faq-item">
                     <summary>Can I edit my resume after previewing it?</summary>
-                    <p>Absolutely. Keep editing any field and click "Preview CV" again to re-render the document with your changes.</p>
+                    <p>Absolutely. The preview is live: change any field and the document on the right updates as you type.</p>
                 </details>
 
                 <details class="faq-item">
                     <summary>How do I get a PDF?</summary>
-                    <p>Click "Print / Save CV," then choose "Save as PDF" as the destination in your browser's print dialog.</p>
+                    <p>Click "Print / Save PDF," then choose "Save as PDF" as the destination in your browser's print dialog. The page is set up as A4 with only the resume printed.</p>
                 </details>
 
                 <details class="faq-item">
                     <summary>Who do I contact if something's broken?</summary>
-                    <p>Email <a href="mailto:victordeleke55@yahoo.com" style="color: var(--accent-green); font-weight: 600;">victordeleke55@yahoo.com</a> and it'll go straight to the developer.</p>
+                    <p>Email <a href="mailto:victordeleke55@yahoo.com">victordeleke55@yahoo.com</a> and it'll go straight to the developer.</p>
                 </details>
             </div>
         </div>
     </section>
 
-    
     <footer>
         <div class="wrap">
             <div class="footer-top">
@@ -355,104 +523,12 @@
                 <span>built with love &#10084</span>
                 <span>© 2026 DevCV. All rights reserved.</span>
             </div>
+
+            <div class="footer-word" aria-hidden="true">DevCV</div>
         </div>
     </footer>
 
-<script>
-
-function generateCV() {
-
-    const name =
-        document.getElementById("fullName").value;
-
-    const title =
-        document.getElementById("jobTitle").value;
-
-    const email =
-        document.getElementById("email").value;
-
-    const phone =
-        document.getElementById("phone").value;
-
-    const location =
-        document.getElementById("location").value;
-
-    const summary =
-        document.getElementById("summary").value;
-
-    const education =
-        document.getElementById("education").value;
-
-    const experience =
-        document.getElementById("experience").value;
-
-    const skills =
-        document.getElementById("skills").value;
-
-
-    document.getElementById("previewName")
-        .textContent = name || "Your Name";
-
-    document.getElementById("previewTitle")
-        .textContent = title || "Professional Title";
-
-    document.getElementById("previewEmail")
-        .textContent = email || "email@example.com";
-
-    document.getElementById("previewPhone")
-        .textContent = phone || "Phone";
-
-    document.getElementById("previewLocation")
-        .textContent = location || "Location";
-
-    document.getElementById("previewSummary")
-        .textContent =
-        summary || "Your professional summary will appear here.";
-
-    document.getElementById("previewExperience")
-        .textContent =
-        experience || "Your work experience will appear here.";
-
-    document.getElementById("previewEducation")
-        .textContent =
-        education || "Your education will appear here.";
-
-
-    const skillsContainer =
-        document.getElementById("previewSkills");
-
-    skillsContainer.innerHTML = "";
-
-    const skillArray =
-        skills.split(",");
-
-    skillArray.forEach(skill => {
-
-        if (skill.trim() !== "") {
-
-            const span =
-                document.createElement("span");
-
-            span.className = "skill";
-
-            span.textContent =
-                skill.trim();
-
-            skillsContainer.appendChild(span);
-
-        }
-
-    });
-
-}
-
-function downloadCV() {
-
-    window.print();
-
-}
-
-</script>
+    <script src="app.js" defer></script>
 
 </body>
 </html>
