@@ -660,13 +660,24 @@ textarea:focus {
    PRINT — only the resume document
    ============================================================ */
 
-/* A zero page margin leaves the browser nowhere to print its own
-   header/footer (page title, URL, date, page numbers). The 12 mm whitespace
-   that used to live in @page is applied to the document instead, so the PDF
-   is the CV and nothing else. */
+/* The 12 mm whitespace lives on the paper, not on the document box: a padding
+   on .cv-doc only applies at the start and end of the fragmented box, so every
+   page after the first came out flush to the edge. A page margin repeats on
+   every page of a multi-page CV.
+
+   A margin that size is where Chrome, Edge and Safari want to print their own
+   header and footer (page title, URL, date, page numbers). Declaring the
+   margin boxes empty takes the margin area over, which suppresses them — the
+   PDF stays the CV and nothing else. Browsers without margin box support
+   (Firefox) still get the same 12 mm page margin. */
 @page {
     size: A4;
-    margin: 0;
+    margin: 12mm;
+
+    @top-left { content: ""; }
+    @top-right { content: ""; }
+    @bottom-left { content: ""; }
+    @bottom-right { content: ""; }
 }
 
 @media print {
@@ -755,9 +766,10 @@ textarea:focus {
         margin-top: 13px;
     }
 
+    /* whitespace comes from the @page margin above, so no padding here */
     .cv-doc {
         min-height: 0 !important;
-        padding: 12mm !important;
+        padding: 0 !important;
         border-radius: 0 !important;
         box-shadow: none !important;
         overflow: visible !important;
@@ -819,7 +831,7 @@ textarea:focus {
         max-width: none !important;
         min-height: 0 !important;
         margin: 0 !important;
-        padding: 12mm !important;
+        padding: 0 !important;
         border-radius: 0 !important;
         box-shadow: none !important;
     }
