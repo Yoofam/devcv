@@ -353,6 +353,10 @@
             accentDots.forEach(function (other) {
                 other.setAttribute('aria-pressed', other === dot ? 'true' : 'false');
             });
+
+            /* the print layout preview is a copy of the document, so it has to
+               be rebuilt to pick up the new accent colour */
+            layoutPrintView();
         });
     });
 
@@ -370,43 +374,189 @@
     var panelPath = document.querySelector('.preview-section .panel-path');
     var printLayoutButton = document.getElementById('printLayout');
 
-    /* the sheet is laid out at true A4 size (210 x 297mm) and zoomed to fit,
+    /* the pages are laid out at true A4 size (210 x 297mm) and zoomed to fit,
        so line breaks and page breaks match the printed PDF exactly */
 
     var printSheet = document.getElementById('printSheet');
-    var pageMarks = document.getElementById('printPageMarks');
+    var printPages = document.getElementById('printPages');
 
     var MM = 96 / 25.4;
     var A4_WIDTH = 210 * MM;
     var A4_HEIGHT = 297 * MM;
     var A4_MARGIN = 12 * MM;
+    var A4_CONTENT = A4_HEIGHT - 2 * A4_MARGIN;
 
-    function renderPageMarks() {
-        if (!pageMarks || !cv || !printSheet) return;
+    function createPage() {
+        var el = document.createElement('article');
+        el.className = 'cv-doc cv-page';
+        if (cv.hasAttribute('data-accent')) el.setAttribute('data-accent', cv.getAttribute('data-accent'));
+        if (cv.classList.contains('cv-no-side')) el.classList.add('cv-no-side');
 
-        pageMarks.innerHTML = '';
+        var grid = document.createElement('div');
+        grid.className = 'cv-grid';
 
-        var scale = parseFloat(printSheet.style.getPropertyValue('--print-scale')) || 1;
-        var sheetHeight = cv.getBoundingClientRect().height / scale;
+        var main = document.createElement('div');
+        main.className = 'cv-main';
 
-        /* first page's content ends one bottom margin above the sheet's edge */
-        var limit = A4_MARGIN + (A4_HEIGHT - 2 * A4_MARGIN);
-        var index = 1;
+        grid.appendChild(main);
+        el.appendChild(grid);
+        printPages.appendChild(el);
 
-        do {
-            var mark = document.createElement('div');
-            mark.className = 'page-mark';
-            mark.style.top = limit + 'px';
+        return { el: el, grid: grid, main: main, body: 0 };
+    }
 
-            var label = document.createElement('span');
-            label.textContent = 'page ' + index + ' ends';
-            mark.appendChild(label);
+    /* has this node dropped below the bottom 12 mm margin of its page? */
+    function overflow(page, node) {
+        var limit = page.el.getBoundingClientRect().top + A4_MARGIN + A4_CONTENT;
+        return node.getBoundingClientRect().bottom > limit + 0.75;
+    }
 
-            pageMarks.appendChild(mark);
+    /* One sheet per printed page. The 12 mm @page margin repeats on every page
+       of the PDF, so the preview can only show that whitespace by handing the
+       content out to page-sized sheets. Breaks fall where @media print allows
+       them: before a block, between roles (.cv-entry keeps itself whole) and
+       between the skills and education blocks of the tinted box. */
+    function splitPages() {
+        if (!printPages || !cv) return;
 
-            limit += A4_HEIGHT;
-            index += 1;
-        } while (limit < sheetHeight - 1);
+        printPages.innerHTML = '';
+
+        /* a copy of the live document, without ids, so the real CV stays the
+           one that prints (this copy is hidden again by @media print) */
+        var source = cv.cloneNode(true);
+        source.removeAttribute('id');
+        Array.prototype.forEach.call(source.querySelectorAll('[id]'), function (node) {
+            node.removeAttribute('id');
+        });
+
+        var page = createPage();
+        /* the block wrapper the last role went into, so roles of one block stay
+           inside one section with one heading */
+        var tail = null;
+
+        function nextPage() {
+            page = createPage();
+            tail = null;
+        }
+
+        function placeBlock(block) {
+            page.main.appendChild(block);
+
+            if (page.body > 0 && overflow(page, block)) {
+                block.remove();
+                nextPage();
+                page.main.appendChild(block);
+            }
+
+            page.body += 1;
+        }
+
+        function placeRole(block, title, entry) {
+            var reuse = tail && tail.block === block;
+            var wrapper = reuse ? tail.wrapper : null;
+            var entries = reuse ? tail.entries : null;
+
+            if (!reuse) {
+                wrapper = block.cloneNode(false);
+                wrapper.removeAttribute('hidden');
+                entries = document.createElement('div');
+                entries.className = 'cv-entries';
+                wrapper.appendChild(entries);
+                page.main.appendChild(wrapper);
+                tail = { block: block, wrapper: wrapper, entries: entries };
+            }
+
+            if (title) wrapper.insertBefore(title, entries);
+            entries.appendChild(entry);
+
+            if (page.body > 0 && overflow(page, entry)) {
+                entry.remove();
+                if (title) title.remove();
+                if (!reuse) {
+                    wrapper.remove();
+                    tail = null;
+                }
+                nextPage();
+                placeRole(block, title, entry);
+                return;
+            }
+
+            page.body += 1;
+        }
+
+        function startAside(cutTop) {
+            var aside = document.createElement('aside');
+            aside.className = cutTop ? 'cv-side cv-side--cut-top' : 'cv-side';
+            page.grid.appendChild(aside);
+            return aside;
+        }
+
+        function placeAside(blocks) {
+            var index = 0;
+            var continued = false;
+
+            while (index < blocks.length) {
+                var aside = startAside(continued);
+
+                while (index < blocks.length) {
+                    aside.appendChild(blocks[index]);
+
+                    if (overflow(page, blocks[index])) {
+                        if (aside.childNodes.length > 1) {
+                            /* the box continues on the next page */
+                            blocks[index].remove();
+                            break;
+                        }
+
+                        if (page.body > 0) {
+                            /* no room for the box here: start it on a new page */
+                            blocks[index].remove();
+                            aside.remove();
+                            nextPage();
+                            aside = startAside(continued);
+                            aside.appendChild(blocks[index]);
+                        }
+                    }
+
+                    index += 1;
+                }
+
+                page.body += 1;
+
+                if (index < blocks.length) {
+                    aside.classList.add('cv-side--cut-bottom');
+                    continued = true;
+                    nextPage();
+                }
+            }
+        }
+
+        var head = source.querySelector('.cv-head');
+        if (head) page.el.insertBefore(head, page.grid);
+
+        Array.prototype.forEach.call(source.querySelectorAll('.cv-main > .cv-block'), function (block) {
+            if (block.hasAttribute('hidden')) return;
+
+            var roles = block.querySelectorAll('.cv-entries > .cv-entry');
+
+            if (!roles.length) {
+                placeBlock(block);
+                return;
+            }
+
+            var title = block.querySelector('.cv-block-title');
+
+            Array.prototype.forEach.call(roles, function (entry, index) {
+                placeRole(block, index === 0 ? title : null, entry);
+            });
+        });
+
+        var sideBlocks = Array.prototype.filter.call(
+            source.querySelectorAll('.cv-side > .cv-block'),
+            function (block) { return !block.hasAttribute('hidden'); }
+        );
+
+        if (sideBlocks.length) placeAside(sideBlocks);
     }
 
     function layoutPrintView() {
@@ -421,10 +571,12 @@
             - parseFloat(frameStyle.paddingRight || 0);
         if (!available) return;
 
+        /* paginate unzoomed, so a sheet measures a true 297 mm, then zoom it */
+        printSheet.style.setProperty('--print-scale', '1');
+        splitPages();
+
         var scale = Math.min(1, available / A4_WIDTH);
         printSheet.style.setProperty('--print-scale', scale.toFixed(4));
-
-        renderPageMarks();
     }
 
     if (previewSection && printLayoutButton) {

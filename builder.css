@@ -595,42 +595,60 @@ textarea:focus {
     box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
-/* where A4 page 1 ends, and every page after it */
-.page-marks {
+/* The paginated sheets stand in for the document while the print layout is
+   on. Each one is a page: the same 12 mm margin on all four sides as @page,
+   clipped at the paper edge, with a gap between sheets — so a page break looks
+   in the preview the way it looks in the PDF. Built by app.js. */
+.print-pages {
     display: none;
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    pointer-events: none;
 }
 
-.preview-section.is-print-view .page-marks {
+.preview-section.is-print-view .print-pages {
     display: block;
 }
 
-.page-mark {
-    position: absolute;
-    left: 0;
-    right: 0;
-    border-top: 2px dashed #cf3f45;
+@media screen {
+    .preview-section.is-print-view #cvPreview {
+        display: none;
+    }
 }
 
-.page-mark span {
-    position: absolute;
-    right: 12mm;
-    top: calc(4px / var(--print-scale));
-    padding: calc(2px / var(--print-scale)) calc(6px / var(--print-scale));
-    border-radius: 3px;
-    background: #cf3f45;
-    color: #ffffff;
-    font-family: var(--mono);
-    font-size: calc(9px / var(--print-scale));
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    white-space: nowrap;
+.preview-section.is-print-view .cv-page {
+    height: 297mm;
+    overflow: hidden;
+}
+
+.preview-section.is-print-view .cv-page + .cv-page {
+    margin-top: 16mm;
+}
+
+/* the top gap belongs under the header only: a continued page starts its flow
+   at the top margin, as the PDF does at a page break */
+.preview-section.is-print-view .cv-page .cv-grid {
+    padding-top: 0;
+}
+
+.preview-section.is-print-view .cv-page .cv-head + .cv-grid {
+    padding-top: 16px;
+}
+
+.preview-section.is-print-view .cv-page .cv-main:empty + .cv-side {
+    margin-top: 0;
+}
+
+/* the skills/education box cut by a page break keeps an open edge, like the
+   box-decoration-break: slice the browser prints */
+.preview-section.is-print-view .cv-page .cv-side--cut-bottom {
+    border-bottom: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.preview-section.is-print-view .cv-page .cv-side--cut-top {
+    border-top: 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    margin-top: 0;
 }
 
 .preview-section.is-print-view .cv-grid {
@@ -816,7 +834,7 @@ textarea:focus {
 
     /* the on-screen print preview must not leak into the actual print */
     .print-view-note,
-    .page-marks {
+    .print-pages {
         display: none !important;
     }
 
