@@ -309,7 +309,6 @@ textarea:focus {
 
 .cv-doc {
     --cv-accent: #0f9d58;
-    --cv-accent-soft: #eaf6ee;
     --cv-accent-line: rgba(15, 157, 88, 0.26);
 
     position: relative;
@@ -327,36 +326,22 @@ textarea:focus {
 
 .cv-doc[data-accent="blue"] {
     --cv-accent: #1a73e8;
-    --cv-accent-soft: #eaf1fd;
     --cv-accent-line: rgba(26, 115, 232, 0.26);
 }
 
 .cv-doc[data-accent="violet"] {
     --cv-accent: #6f42d8;
-    --cv-accent-soft: #f1ecfe;
     --cv-accent-line: rgba(111, 66, 216, 0.26);
 }
 
 .cv-doc[data-accent="amber"] {
     --cv-accent: #9a6200;
-    --cv-accent-soft: #fdf3e2;
     --cv-accent-line: rgba(154, 98, 0, 0.28);
 }
 
 .cv-doc[data-accent="graphite"] {
     --cv-accent: #2f3c4a;
-    --cv-accent-soft: #eef1f5;
     --cv-accent-line: rgba(47, 60, 74, 0.26);
-}
-
-.cv-doc::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: linear-gradient(90deg, var(--cv-accent), rgba(255, 255, 255, 0) 72%);
 }
 
 .cv-head {
@@ -444,8 +429,9 @@ textarea:focus {
 .cv-side {
     align-self: start;
     padding: 15px 14px;
-    border-radius: 8px;
-    background: var(--cv-accent-soft);
+    border: 1px solid #e4e9f0;
+    border-radius: 6px;
+    background: #ffffff;
 }
 
 .cv-block-title {
@@ -661,9 +647,9 @@ textarea:focus {
     order: 0;
     margin-top: 20px;
     padding: 13px 15px 15px;
-    background: var(--cv-accent-soft);
-    border: 1px solid var(--cv-accent-line);
-    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid #e4e9f0;
+    border-radius: 6px;
 }
 
 .preview-section.is-print-view .cv-side .cv-block + .cv-block {
@@ -674,9 +660,13 @@ textarea:focus {
    PRINT — only the resume document
    ============================================================ */
 
+/* A zero page margin leaves the browser nowhere to print its own
+   header/footer (page title, URL, date, page numbers). The 12 mm whitespace
+   that used to live in @page is applied to the document instead, so the PDF
+   is the CV and nothing else. */
 @page {
     size: A4;
-    margin: 12mm;
+    margin: 0;
 }
 
 @media print {
@@ -750,9 +740,9 @@ textarea:focus {
         order: 0 !important;
         margin-top: 20px;
         padding: 13px 15px 15px;
-        background: var(--cv-accent-soft) !important;
-        border: 1px solid var(--cv-accent-line) !important;
-        border-radius: 8px;
+        background: #ffffff !important;
+        border: 1px solid #e4e9f0 !important;
+        border-radius: 6px;
         /* may break between skills and education rather than jumping a page */
         break-inside: auto;
     }
@@ -767,7 +757,7 @@ textarea:focus {
 
     .cv-doc {
         min-height: 0 !important;
-        padding: 0 !important;
+        padding: 12mm !important;
         border-radius: 0 !important;
         box-shadow: none !important;
         overflow: visible !important;
@@ -829,7 +819,7 @@ textarea:focus {
         max-width: none !important;
         min-height: 0 !important;
         margin: 0 !important;
-        padding: 0 !important;
+        padding: 12mm !important;
         border-radius: 0 !important;
         box-shadow: none !important;
     }
