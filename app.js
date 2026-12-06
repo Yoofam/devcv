@@ -44,6 +44,35 @@
     }
 
     /* ---------------------------------------------------------
+       Dark / light theme
+       --------------------------------------------------------- */
+
+    var rootEl = document.documentElement;
+    var themeToggle = document.querySelector('.theme-toggle');
+
+    var syncThemeToggle = function () {
+        if (!themeToggle) return;
+        var light = rootEl.getAttribute('data-theme') === 'light';
+        themeToggle.setAttribute('aria-pressed', light ? 'true' : 'false');
+        themeToggle.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+    };
+
+    if (themeToggle) {
+        syncThemeToggle();
+
+        themeToggle.addEventListener('click', function () {
+            var next = rootEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+            rootEl.setAttribute('data-theme', next);
+
+            try {
+                localStorage.setItem('devcv-theme', next);
+            } catch (e) { }
+
+            syncThemeToggle();
+        });
+    }
+
+    /* ---------------------------------------------------------
        Scroll progress
        --------------------------------------------------------- */
 
