@@ -65,7 +65,7 @@
     --bg-panel-2: #f6f6f6;
     --bg-input: #ffffff;
     --surface: #ffffff;
-    --surface-2: #f8f8f8;
+    --surface-2: #f2f2f2;
     --workspace: #ededed;
 
     --line: rgba(0, 0, 0, 0.12);
@@ -880,6 +880,7 @@ textarea:focus-visible {
     border: 1px solid var(--line);
     border-radius: 14px;
     background: #fbfcfe;
+    z-index: 2;
     color: #1b2330;
     font-family: var(--sans);
     box-shadow: var(--shadow-lift);
@@ -955,6 +956,7 @@ textarea:focus-visible {
 
 .hv-badge {
     position: absolute;
+    z-index: 3;
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -980,8 +982,8 @@ textarea:focus-visible {
 }
 
 .hv-badge-b {
-    top: 44%;
-    right: -24px;
+    top: 30%;
+    right: -18px;
     color: var(--blue);
     animation: floaty 6.5s ease-in-out infinite 1.4s;
 }
